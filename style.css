@@ -1,0 +1,41 @@
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #89C35C;
+    text-align: center;
+  }
+
+  .kalkulator {
+    background-color: greenyellow;
+    border: 2px solid ForestGreen;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    margin: 50px ;
+  }
+
+  select, input[type="date"], button {
+    margin-top: 10px;
+    width: 20%;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  button {
+    cursor: pointer;
+    background-color: DarkGreen;
+    color: white;
+    border: none;
+    border-radius: 5px;
+  }
+
+  button:hover {
+    background-color: #41A317;
+  }
+
+  #wynik {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+

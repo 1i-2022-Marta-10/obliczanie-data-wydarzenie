@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator dni do egzaminu</title>
+  <script src="wydarzenia.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <h1>Kalkulator dni do egzaminu</h1>
+
+    <label for="listaWydarzen">wybierz wydarzenie:</label>
+    <select id="listaWydarzen"></select>
+
+    <br><br>
+
+    <button onclick="obliczOdDzis()">oblicz dni od dziś</button>
+    <br><br>
+    <div id="wybierzDate">
+    <label for="dataStartowa">wybierz date poczatkowa:</label>
+    <input type="date" id="dataStartowa"><br>
+    <button onclick="obliczOdDaty()">oblicz dni od wybranej daty</button>
+    <button onclick="ukryjKalendarz()">ukryj kalendarz</button>
+    </div>
+    <button onclick="pokazKalendarz()">pokaz kalendarz</button>
+
+    <p id="wynik"></p>
+  </div>
+
+  <script>
+    const select = document.getElementById("listaWydarzen");
+    wydarzeniaSzkolne.forEach(function(wydarzenie) {
+      const opcja = document.createElement("option");
+      opcja.value = wydarzenie.data;
+      opcja.text = wydarzenie.wydarzenie;
+      select.appendChild(opcja);
+    });
+
+    function obliczOdDzis() {
+      const dataWydarzenia = new Date(select.value);
+      const dzisiaj = new Date();
+      const roznicaMies = dzisiaj - dataWydarzenia;
+      const roznicaDni = parseInt(roznicaMies / (1000 * 60 * 60 * 24));
+      document.getElementById("wynik").innerText = "do wydarzenia zostało " + roznicaDni + " dni";
+    }
+
+   function obliczOdDaty(){
+       const dataWydarzenia = new Date(select.value);
+       const dataStartowa = new Date(document.getElementById("dataStartowa").value);
+       const roznicaMies = dataStartowa - dataWydarzenia;
+       const roznicaDni = parseInt(roznicaMies/(1000 * 60 *60 * 24));
+
+       document.getElementById("wynik").innerText = "od wybranej daty do wydrzenia zostalo " + roznicaDni + " dni";
+   }
+
+   function ukryjKalendarz(){
+       const wybierzDate = document.getElementById("wybierzDate");
+       wybierzDate.style.display = "none";
+   }
+
+   function pokazKalendarz(){
+       const wybierzDate = document.getElementById("wybierzDate");
+       wybierzDate.style.display = "block";
+   }
+  </script>
+</body>
+</html>
+
